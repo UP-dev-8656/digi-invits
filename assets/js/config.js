@@ -46,7 +46,7 @@ window.WEDDING_CONFIG = {
       bride: { name: { en: "Maryam Anwar", ur: "مریم انور" }, parents: "anwar" }
     },
     {
-      id: "",
+      id: "sister",
       label: { en: "Alishba's Wedding", ur: "علیشبہ کی شادی" },
       placeholder: true,
       // >>> EDIT THESE TWO NAMES (English and Urdu) <<<
