@@ -50,8 +50,8 @@ window.WEDDING_CONFIG = {
       label: { en: "Alishba's Wedding", ur: "علیشبہ کی شادی" },
       placeholder: true,
       // >>> EDIT THESE TWO NAMES (English and Urdu) <<<
-      groom: { name: { en: "FAISAL", ur: "فیصل" }, parents: "" },   // add parents later, e.g. a new family key
-      bride: { name: { en: "ALISHBA SALEEM", ur: "علیشبہ سلیم" },  parents: "saleem" }
+      groom: { name: { en: "Faisal", ur: "فیصل" }, parents: "" },   // add parents later, e.g. a new family key
+      bride: { name: { en: "Alishba Saleem", ur: "علیشبہ سلیم" },  parents: "saleem" }
     }
   ],
 
