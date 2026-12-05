@@ -78,7 +78,7 @@ window.WEDDING_CONFIG = {
       mapUrl:  ""
     },
     {
-      id: "alishba-mehndi", wedding: "alishba", icon: "mehndi", showLocation: false,
+      id: "alishba-mehndi", wedding: "sister", icon: "mehndi", showLocation: false,
       name:    { en: "Mehndi", ur: "مہندی" },
       date:    "2027-01-07",
       city:    { en: "", ur: "" },
@@ -111,7 +111,7 @@ window.WEDDING_CONFIG = {
       mapUrl:  ""
     },
     {
-      id: "alishba-baraat", wedding: "alishba", icon: "baraat", showLocation: false,
+      id: "alishba-baraat", wedding: "sister", icon: "baraat", showLocation: false,
       name:    { en: "Baraat", ur: "بارات" },
       date:    "2027-01-09",
       city:    { en: "", ur: "" },
