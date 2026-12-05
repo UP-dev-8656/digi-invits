@@ -24,29 +24,50 @@ window.WEDDING_CONFIG = {
   // "not available yet" state (no fake numbers are ever displayed).
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbytJVMTktjt0TTPKnFMIKtRHAeq6P6PBJPcZteMLMX0gTQGhg7Ty6xVV58EEFoQYQbY/exec",
 
-  /* ---- 3. THE COUPLE -------------------------------------------------------- */
-
-  couple: {
-    groom: {
-      name:    { en: "Ahmad Saleem",            ur: "احمد سلیم" },
-      parents: { en: "Mr. & Mrs. Saleem Akhtar", ur: "جناب و محترمہ سلیم اختر" }
-    },
-    bride: {
-      name:    { en: "Maryam Anwar",            ur: "مریم انور" },
-      parents: { en: "Mr. & Mrs. Anwar Jutt",    ur: "جناب و محترمہ انور جٹ" }
-    }
+  /* ---- 3. FAMILIES (parents) ------------------------------------------------ */
+  // Parents are written once here and referenced by key below.
+  families: {
+    saleem: { parents: { en: "Mr. & Mrs. Saleem Akhtar", ur: "جناب و محترمہ سلیم اختر" } },
+    anwar:  { parents: { en: "Mr. & Mrs. Anwar Jutt",    ur: "جناب و محترمہ انور جٹ" } }
   },
 
-  /* ---- 4. EVENTS ------------------------------------------------------------ */
-  // date:    "YYYY-MM-DD"
-  // icon:    "mehndi" | "baraat" | "walima"
-  // venue / address / time: leave "" until known. As soon as you fill one in,
-  //          it appears automatically on that event's card.
-  // mapUrl:  optional Google Maps link, e.g. "https://maps.google.com/?q=..."
+  /* ---- 4. THE TWO WEDDINGS ---------------------------------------------------- */
+  // Order matters: the first wedding is shown first and largest.
+  // parents: key of a family above ("saleem", "anwar") or "" to show no parents line.
+  // placeholder: true while names are temporary. Placeholder names are still shown
+  //   on the page, but the browser title and the WhatsApp message use "label" instead.
+  //   Set it to false once you have typed the real names.
+  weddings: [
+    {
+      id: "ahmad",
+      label: { en: "Ahmad & Maryam", ur: "احمد اور مریم" },
+      placeholder: false,
+      groom: { name: { en: "Ahmad Saleem", ur: "احمد سلیم" }, parents: "saleem" },
+      bride: { name: { en: "Maryam Anwar", ur: "مریم انور" }, parents: "anwar" }
+    },
+    {
+      id: "",
+      label: { en: "Alishba's Wedding", ur: "علیشبہ کی شادی" },
+      placeholder: true,
+      // >>> EDIT THESE TWO NAMES (English and Urdu) <<<
+      groom: { name: { en: "FAISAL", ur: "فیصل" }, parents: "" },   // add parents later, e.g. a new family key
+      bride: { name: { en: "ALISHBA SALEEM", ur: "علیشبہ سلیم" },  parents: "saleem" }
+    }
+  ],
+
+  /* ---- 4b. EVENTS ------------------------------------------------------------- */
+  // wedding:      "ahmad" or "sister" (matches the ids above)
+  // date:         "YYYY-MM-DD"
+  // icon:         "mehndi" | "baraat" | "walima"
+  // showLocation: true  => city / venue / address / map link are shown.
+  //               false => NONE of them is ever shown for this event, even if filled in.
+  //               The sister's events are false on purpose. Change to true only when
+  //               the family wants her location displayed.
+  // time:         leave "" until known (shown regardless of showLocation).
+  // Events are displayed in date order automatically.
   events: [
     {
-      id: "mehndi",
-      icon: "mehndi",
+      id: "ahmad-mehndi", wedding: "ahmad", icon: "mehndi", showLocation: true,
       name:    { en: "Mehndi", ur: "مہندی" },
       date:    "2027-01-07",
       city:    { en: "Gujranwala", ur: "گوجرانوالہ" },
@@ -57,8 +78,18 @@ window.WEDDING_CONFIG = {
       mapUrl:  ""
     },
     {
-      id: "baraat",
-      icon: "baraat",
+      id: "alishba-mehndi", wedding: "alishba", icon: "mehndi", showLocation: false,
+      name:    { en: "Mehndi", ur: "مہندی" },
+      date:    "2027-01-07",
+      city:    { en: "", ur: "" },
+      country: { en: "", ur: "" },
+      venue:   { en: "", ur: "" },
+      address: { en: "", ur: "" },
+      time:    { en: "", ur: "" },
+      mapUrl:  ""
+    },
+    {
+      id: "ahmad-baraat", wedding: "ahmad", icon: "baraat", showLocation: true,
       name:    { en: "Baraat", ur: "بارات" },
       date:    "2027-01-08",
       city:    { en: "Lahore", ur: "لاہور" },
@@ -69,8 +100,7 @@ window.WEDDING_CONFIG = {
       mapUrl:  ""
     },
     {
-      id: "walima",
-      icon: "walima",
+      id: "ahmad-walima", wedding: "ahmad", icon: "walima", showLocation: true,
       name:    { en: "Walima", ur: "ولیمہ" },
       date:    "2027-01-09",
       city:    { en: "Gujranwala", ur: "گوجرانوالہ" },
@@ -79,11 +109,22 @@ window.WEDDING_CONFIG = {
       address: { en: "", ur: "" },
       time:    { en: "", ur: "" },
       mapUrl:  ""
+    },
+    {
+      id: "alishba-baraat", wedding: "alishba", icon: "baraat", showLocation: false,
+      name:    { en: "Baraat", ur: "بارات" },
+      date:    "2027-01-09",
+      city:    { en: "", ur: "" },
+      country: { en: "", ur: "" },
+      venue:   { en: "", ur: "" },
+      address: { en: "", ur: "" },
+      time:    { en: "", ur: "" },
+      mapUrl:  ""
     }
   ],
 
-  // Shows a small "details will be shared soon" note under the event cards
-  // while any event still has no venue or time. Set to false to hide it.
+  // Shows a small "details will be shared soon" note under the timeline while
+  // any event still has no time (or, for events with showLocation, no venue).
   showPendingNote: true,
 
   /* ---- 5. COUNTDOWN --------------------------------------------------------- */
@@ -97,12 +138,12 @@ window.WEDDING_CONFIG = {
   /* ---- 6. MESSAGES ---------------------------------------------------------- */
   messages: {
     welcome: {
-      en: "With hearts full of joy and the blessings of Almighty Allah, we warmly invite you to celebrate the wedding of our beloved children.",
-      ur: "اللہ تعالیٰ کے فضل و کرم سے، نہایت مسرت کے ساتھ ہم آپ کو اپنے بچوں کی شادی کی تقریبات میں شرکت کی دعوت دیتے ہیں۔"
+      en: "With hearts full of joy and the blessings of Almighty Allah, we warmly invite you to celebrate two weddings in our family — the marriages of our beloved children.",
+      ur: "اللہ تعالیٰ کے فضل و کرم سے، نہایت مسرت کے ساتھ ہم آپ کو اپنے خاندان میں ہونے والی دو شادیوں کی تقریبات میں شرکت کی دعوت دیتے ہیں۔"
     },
     closing: {
-      en: "Your presence and prayers will make our joy complete. We look forward to celebrating this beautiful beginning with you.",
-      ur: "آپ کی تشریف آوری اور دعائیں ہماری خوشیوں کو مکمل کر دیں گی۔ ہم اس خوبصورت آغاز کو آپ کے ساتھ منانے کے منتظر ہیں۔"
+      en: "Your presence and prayers will make our joy complete. We look forward to celebrating these two beautiful beginnings with you.",
+      ur: "آپ کی تشریف آوری اور دعائیں ہماری خوشیوں کو مکمل کر دیں گی۔ ہم ان دونوں خوبصورت آغاز کو آپ کے ساتھ منانے کے منتظر ہیں۔"
     },
     // Last line of the WhatsApp share message
     shareClosing: {
