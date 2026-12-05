@@ -78,7 +78,7 @@ window.WEDDING_CONFIG = {
       mapUrl:  ""
     },
     {
-      id: "alishba-mehndi", wedding: "sister", icon: "mehndi", showLocation: false,
+      id: "sister-mehndi", wedding: "sister", icon: "mehndi", showLocation: false,
       name:    { en: "Mehndi", ur: "مہندی" },
       date:    "2027-01-07",
       city:    { en: "", ur: "" },
