@@ -14,7 +14,7 @@ window.WEDDING_CONFIG = {
 
   // Language shown first: "en" or "ur". (A guest's own choice is remembered
   // for the rest of their browser session.)
-  defaultLanguage: "en",
+  defaultLanguage: "ur",
 
   /* ---- 2. GOOGLE APPS SCRIPT (RSVP + GUEST COUNTER) ------------------------- */
 
@@ -22,7 +22,7 @@ window.WEDDING_CONFIG = {
   // It looks like: https://script.google.com/macros/s/AKfycb.../exec
   // Leave "" until deployed: RSVP and the guest counter then show a clear
   // "not available yet" state (no fake numbers are ever displayed).
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbytJVMTktjt0TTPKnFMIKtRHAeq6P6PBJPcZteMLMX0gTQGhg7Ty6xVV58EEFoQYQbY/exec",
 
   /* ---- 3. THE COUPLE -------------------------------------------------------- */
 
