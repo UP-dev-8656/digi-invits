@@ -10,25 +10,29 @@
   var STR = {
     en: {
       "skip": "Skip to content",
-      "nav.welcome": "Home", "nav.families": "Families", "nav.events": "Events",
+      "nav.welcome": "Home", "nav.weddings": "Weddings", "nav.families": "Families", "nav.events": "Events",
       "nav.countdown": "Countdown", "nav.rsvp": "RSVP", "nav.menu": "Menu",
       "lang.label": "Language",
       "intro.title": "You Are Cordially Invited", "intro.open": "Open Invitation",
-      "intro.skip": "Skip animation", "intro.envelope": "A wedding invitation envelope",
+      "intro.skip": "Skip animation", "intro.sub": "Two weddings, one celebration", "intro.envelope": "A wedding invitation envelope",
       "hero.together": "Together with their families", "hero.scroll": "Scroll",
-      "fam.title": "Two Families, One Celebration",
-      "fam.sub": "With joy and gratitude, we introduce our families",
+      "wed.title": "Two Weddings, One Celebration",
+      "wed.sub": "Two beautiful unions, celebrated together by one loving family",
+      "wed.first": "First Wedding", "wed.second": "Second Wedding",
+      "fam.title": "With the Blessings of Our Parents",
+      "fam.sub": "Hosted with love and gratitude by our families",
+      "fam.hosts": "With the blessings of", "fam.parentsOf": "Parents of",
       "fam.groom": "The Groom", "fam.bride": "The Bride",
       "fam.sonOf": "Son of", "fam.daughterOf": "Daughter of",
       "ev.title": "Wedding Celebrations",
-      "ev.sub": "Three days of joy, tradition and togetherness",
-      "ev.pending": "Venue details and timings will be shared soon.",
+      "ev.sub": "Three days of joy, tradition and togetherness — in the order they unfold",
+      "ev.pending": "Venue details and timings will be shared soon.", "ev.events": "Events",
       "ev.venue": "Venue", "ev.address": "Address", "ev.time": "Time", "ev.map": "View on map",
       "cd.title": "Counting Down", "cd.sub": "Until the celebrations begin",
       "cd.days": "Days", "cd.hours": "Hours", "cd.minutes": "Minutes", "cd.seconds": "Seconds",
       "cd.live": "The celebrations have begun!", "cd.past": "Thank you for celebrating with us.",
       "rsvp.title": "Kindly Respond",
-      "rsvp.sub": "Your presence would mean the world to us. Please let us know if you can join.",
+      "rsvp.sub": "One reply covers both weddings. Please let us know if you can join us.",
       "rsvp.name": "Full Name", "rsvp.namePh": "Your full name",
       "rsvp.attend": "Will you be attending?",
       "rsvp.accept": "Joyfully Accept", "rsvp.decline": "Regretfully Decline",
@@ -78,25 +82,29 @@
     },
     ur: {
       "skip": "مرکزی مواد پر جائیں",
-      "nav.welcome": "ابتدا", "nav.families": "خاندان", "nav.events": "تقریبات",
+      "nav.welcome": "ابتدا", "nav.weddings": "شادیاں", "nav.families": "خاندان", "nav.events": "تقریبات",
       "nav.countdown": "الٹی گنتی", "nav.rsvp": "جوابِ دعوت", "nav.menu": "مینو",
       "lang.label": "زبان",
       "intro.title": "آپ کو دلی دعوت دی جاتی ہے", "intro.open": "دعوت نامہ کھولیں",
-      "intro.skip": "اینیمیشن چھوڑیں", "intro.envelope": "شادی کے دعوت نامے کا لفافہ",
+      "intro.skip": "اینیمیشن چھوڑیں", "intro.sub": "دو شادیاں، ایک خوشی", "intro.envelope": "شادی کے دعوت نامے کا لفافہ",
       "hero.together": "اپنے اہلِ خانہ کے ہمراہ", "hero.scroll": "نیچے جائیں",
-      "fam.title": "دو خاندان، ایک خوشی",
-      "fam.sub": "خوشی اور شکرگزاری کے ساتھ ہم اپنے خاندانوں کا تعارف پیش کرتے ہیں",
+      "wed.title": "دو شادیاں، ایک خوشی",
+      "wed.sub": "ایک محبت بھرے خاندان کی طرف سے دو خوبصورت رشتوں کا مشترکہ جشن",
+      "wed.first": "پہلی شادی", "wed.second": "دوسری شادی",
+      "fam.title": "والدین کی دعاؤں کے سائے میں",
+      "fam.sub": "محبت اور شکرگزاری کے ساتھ ہمارے خاندانوں کی جانب سے",
+      "fam.hosts": "جن کی دعاؤں کے ساتھ", "fam.parentsOf": "والدین",
       "fam.groom": "دولہا", "fam.bride": "دلہن",
       "fam.sonOf": "فرزندِ", "fam.daughterOf": "دخترِ",
       "ev.title": "شادی کی تقریبات",
-      "ev.sub": "خوشیوں، روایات اور اپنوں کے ساتھ تین یادگار دن",
-      "ev.pending": "مقام اور اوقات کی تفصیل جلد آپ تک پہنچا دی جائے گی۔",
+      "ev.sub": "خوشیوں، روایات اور اپنوں کے ساتھ تین یادگار دن — ترتیب وار",
+      "ev.pending": "مقام اور اوقات کی تفصیل جلد آپ تک پہنچا دی جائے گی۔", "ev.events": "تقریبات",
       "ev.venue": "مقام", "ev.address": "پتہ", "ev.time": "وقت", "ev.map": "نقشے پر دیکھیں",
       "cd.title": "الٹی گنتی", "cd.sub": "تقریبات کے آغاز میں باقی وقت",
       "cd.days": "دن", "cd.hours": "گھنٹے", "cd.minutes": "منٹ", "cd.seconds": "سیکنڈ",
       "cd.live": "تقریبات کا آغاز ہو چکا ہے!", "cd.past": "ہماری خوشیوں میں شریک ہونے کا شکریہ۔",
       "rsvp.title": "براہِ کرم جواب دیں",
-      "rsvp.sub": "آپ کی شرکت ہمارے لیے بے حد خوشی کا باعث ہوگی۔ براہِ کرم اپنی آمد کی اطلاع دیجیے۔",
+      "rsvp.sub": "ایک ہی جواب دونوں شادیوں کے لیے کافی ہے۔ براہِ کرم اپنی آمد کی اطلاع دیجیے۔",
       "rsvp.name": "پورا نام", "rsvp.namePh": "اپنا پورا نام لکھیں",
       "rsvp.attend": "کیا آپ تشریف لائیں گے؟",
       "rsvp.accept": "خوشی سے قبول ہے", "rsvp.decline": "معذرت، شرکت ممکن نہیں",
@@ -211,6 +219,11 @@
       ? WI.num(p.d) + " " + MONTHS.ur[p.m] + " " + WI.num(p.y)
       : MONTHS.en[p.m] + " " + p.d + ", " + p.y;
     return withWeekday ? DAYS[lang][wd] + (lang === "ur" ? "، " : ", ") + core : core;
+  };
+
+  WI.weekday = function (iso) {
+    var p = parseISODate(iso);
+    return p ? DAYS[lang][new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay()] : "";
   };
 
   // "January 7 – 9, 2027" for a list of ISO dates
