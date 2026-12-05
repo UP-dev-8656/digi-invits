@@ -47,7 +47,7 @@ window.WEDDING_CONFIG = {
     },
     {
       id: "sister",
-      label: { en: "Alishba's Mehndi", ur: "علیشبہ کی مہندی" },
+      label: { en: "Alishba's Wedding", ur: "علیشبہ کی شادی" },
       placeholder: true,
       // >>> EDIT THESE TWO NAMES (English and Urdu) <<<
       groom: { name: { en: "Faisal", ur: "فیصل" }, parents: "" },   // add parents later, e.g. a new family key
