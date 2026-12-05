@@ -14,7 +14,7 @@ window.WEDDING_CONFIG = {
 
   // Language shown first: "en" or "ur". (A guest's own choice is remembered
   // for the rest of their browser session.)
-  defaultLanguage: "ur",
+  defaultLanguage: "en",
 
   /* ---- 2. GOOGLE APPS SCRIPT (RSVP + GUEST COUNTER) ------------------------- */
 
