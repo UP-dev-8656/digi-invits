@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ahmad Saleem &amp; Maryam Anwar — Wedding Invitation</title>
+  <title>Wedding Invitation</title>
   <meta name="description" content="January 7 – 9, 2027 · Gujranwala · Lahore">
   <meta name="theme-color" content="#FFF9ED">
   <!-- Private invitation: kept out of search engines. Change to "index, follow" to allow indexing. -->
@@ -268,6 +268,7 @@
     </div>
 
     <p id="introNames" class="intro__names">Ahmad &amp; Maryam</p>
+    <p class="intro__sub" data-i18n="intro.sub">Two weddings, one celebration</p>
     <button type="button" id="openBtn" class="btn btn--gold btn--lg"><span data-i18n="intro.open">Open Invitation</span></button>
     <button type="button" id="skipBtn" class="link-btn" data-i18n="intro.skip">Skip animation</button>
   </div>
@@ -284,6 +285,7 @@
     </a>
     <nav id="nav" class="nav" data-i18n-attr="aria-label:nav.menu" aria-label="Menu">
       <a href="#welcome" data-i18n="nav.welcome">Home</a>
+      <a href="#weddings" data-i18n="nav.weddings">Weddings</a>
       <a href="#families" data-i18n="nav.families">Families</a>
       <a href="#events" data-i18n="nav.events">Events</a>
       <a href="#countdown" data-i18n="nav.countdown">Countdown</a>
@@ -303,18 +305,14 @@
   <main id="main">
 
     <!-- A. Welcome -->
-    <section id="welcome" class="section hero" aria-labelledby="heroGroom">
+    <section id="welcome" class="section hero" aria-labelledby="heroTitle">
       <div class="container hero__inner">
         <div class="hero__arch reveal">
           <svg class="hero__archSvg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><use href="#o-arch"/></svg>
           <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ<br>الرَّحْمَٰنِ الرَّحِيمِ</p>
         </div>
         <p class="eyebrow reveal" data-i18n="hero.together">Together with their families</p>
-        <h1 class="names reveal">
-          <span id="heroGroom" class="names__name">Ahmad Saleem</span>
-          <svg class="names__rings" aria-hidden="true" focusable="false"><use href="#o-rings"/></svg>
-          <span id="heroBride" class="names__name">Maryam Anwar</span>
-        </h1>
+        <h1 id="heroTitle" class="names reveal"></h1>
         <p id="heroWelcome" class="lead reveal"></p>
         <svg class="orn-line reveal" aria-hidden="true" focusable="false"><use href="#o-divider"/></svg>
         <p class="hero__dates reveal" id="heroDates"></p>
@@ -325,49 +323,45 @@
       </div>
     </section>
 
-    <!-- B. Families -->
-    <section id="families" class="section" aria-labelledby="famTitle">
+    <!-- B. The two weddings -->
+    <section id="weddings" class="section" aria-labelledby="wedTitle">
       <div class="container">
         <header class="section__head reveal">
           <svg class="orn-flower" aria-hidden="true" focusable="false"><use href="#o-flower"/></svg>
-          <h2 id="famTitle" class="section__title" data-i18n="fam.title">Two Families, One Celebration</h2>
-          <p class="section__sub" data-i18n="fam.sub">With joy and gratitude, we introduce our families</p>
+          <h2 id="wedTitle" class="section__title" data-i18n="wed.title">Two Weddings, One Celebration</h2>
+          <p class="section__sub" data-i18n="wed.sub">Two beautiful unions, celebrated together by one loving family</p>
         </header>
-        <div class="families">
-          <article class="card card--orn family reveal">
-            <p class="family__role" data-i18n="fam.groom">The Groom</p>
-            <h3 id="famGroomName" class="family__name">Ahmad Saleem</h3>
-            <svg class="orn-line" aria-hidden="true" focusable="false"><use href="#o-divider"/></svg>
-            <p class="family__rel" data-i18n="fam.sonOf">Son of</p>
-            <p id="famGroomParents" class="family__parents">Mr. &amp; Mrs. Saleem Akhtar</p>
-          </article>
-          <svg class="families__rings" aria-hidden="true" focusable="false"><use href="#o-rings"/></svg>
-          <article class="card card--orn family reveal">
-            <p class="family__role" data-i18n="fam.bride">The Bride</p>
-            <h3 id="famBrideName" class="family__name">Maryam Anwar</h3>
-            <svg class="orn-line" aria-hidden="true" focusable="false"><use href="#o-divider"/></svg>
-            <p class="family__rel" data-i18n="fam.daughterOf">Daughter of</p>
-            <p id="famBrideParents" class="family__parents">Mr. &amp; Mrs. Anwar Jutt</p>
-          </article>
-        </div>
+        <div id="weddingsGrid" class="weddings"></div>
+      </div>
+    </section>
+
+    <!-- B2. Parents and families -->
+    <section id="families" class="section section--tint" aria-labelledby="famTitle">
+      <div class="container">
+        <header class="section__head reveal">
+          <svg class="orn-flower" aria-hidden="true" focusable="false"><use href="#o-flower"/></svg>
+          <h2 id="famTitle" class="section__title" data-i18n="fam.title">With the Blessings of Our Parents</h2>
+          <p class="section__sub" data-i18n="fam.sub">Hosted with love and gratitude by our families</p>
+        </header>
+        <div id="familiesGrid" class="families"></div>
       </div>
     </section>
 
     <!-- C. Events -->
-    <section id="events" class="section section--tint" aria-labelledby="evTitle">
+    <section id="events" class="section" aria-labelledby="evTitle">
       <div class="container">
         <header class="section__head reveal">
           <svg class="orn-flower" aria-hidden="true" focusable="false"><use href="#o-flower"/></svg>
           <h2 id="evTitle" class="section__title" data-i18n="ev.title">Wedding Celebrations</h2>
           <p class="section__sub" data-i18n="ev.sub">Three days of joy, tradition and togetherness</p>
         </header>
-        <div id="eventsGrid" class="events"></div>
+        <div id="timeline" class="timeline"></div>
         <p id="eventsNote" class="note reveal" data-i18n="ev.pending">Venue details and timings will be shared soon.</p>
       </div>
     </section>
 
     <!-- D. Countdown -->
-    <section id="countdown" class="section" aria-labelledby="cdTitle" data-phase="before">
+    <section id="countdown" class="section section--tint" aria-labelledby="cdTitle" data-phase="before">
       <div class="container">
         <header class="section__head reveal">
           <svg class="orn-flower" aria-hidden="true" focusable="false"><use href="#o-flower"/></svg>
@@ -385,7 +379,7 @@
     </section>
 
     <!-- E. RSVP -->
-    <section id="rsvp" class="section section--tint" aria-labelledby="rsvpTitle">
+    <section id="rsvp" class="section" aria-labelledby="rsvpTitle">
       <div class="container container--narrow">
         <header class="section__head reveal">
           <svg class="orn-flower" aria-hidden="true" focusable="false"><use href="#o-flower"/></svg>
@@ -465,7 +459,7 @@
     </section>
 
     <!-- F. Live guest counter -->
-    <section id="guests" class="section" data-state="loading" aria-labelledby="guestsTitle">
+    <section id="guests" class="section section--tint" data-state="loading" aria-labelledby="guestsTitle">
       <div class="container container--narrow">
         <header class="section__head reveal">
           <svg class="orn-flower" aria-hidden="true" focusable="false"><use href="#o-flower"/></svg>
@@ -498,17 +492,13 @@
     </section>
 
     <!-- I. Closing -->
-    <section id="closing" class="section section--tint closing" aria-labelledby="closeTitle">
+    <section id="closing" class="section closing" aria-labelledby="closeTitle">
       <div class="container container--narrow closing__inner">
         <svg class="closing__bouquet reveal" aria-hidden="true" focusable="false"><use href="#o-bouquet"/></svg>
         <h2 id="closeTitle" class="section__title reveal" data-i18n="close.title">With Love &amp; Gratitude</h2>
         <p id="closeMsg" class="lead reveal"></p>
         <svg class="orn-line reveal" aria-hidden="true" focusable="false"><use href="#o-divider"/></svg>
-        <p class="closing__names reveal">
-          <span id="closeGroom">Ahmad Saleem</span>
-          <svg class="closing__rings" aria-hidden="true" focusable="false"><use href="#o-rings"/></svg>
-          <span id="closeBride">Maryam Anwar</span>
-        </p>
+        <div id="closeNames" class="closing__names reveal"></div>
         <p class="closing__lead reveal" data-i18n="close.lead">Share this invitation with family and friends</p>
         <a id="shareBtn" class="btn btn--whatsapp reveal" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
           <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>
