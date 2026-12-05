@@ -28,7 +28,8 @@ window.WEDDING_CONFIG = {
   // Parents are written once here and referenced by key below.
   families: {
     saleem: { parents: { en: "Mr. & Mrs. Saleem Akhtar", ur: "جناب و محترمہ سلیم اختر" } },
-    anwar:  { parents: { en: "Mr. & Mrs. Anwar Jutt",    ur: "جناب و محترمہ انور جٹ" } }
+    anwar:  { parents: { en: "Mr. & Mrs. Anwar Jutt",    ur: "جناب و محترمہ انور جٹ" } },
+    ashraf: { parents: { en: "Mr. & Mrs. Ashraf", ur: "جناب و محترمہ اشرف" } }
   },
 
   /* ---- 4. THE TWO WEDDINGS ---------------------------------------------------- */
@@ -50,7 +51,7 @@ window.WEDDING_CONFIG = {
       label: { en: "Alishba's Wedding", ur: "علیشبہ کی شادی" },
       placeholder: true,
       // >>> EDIT THESE TWO NAMES (English and Urdu) <<<
-      groom: { name: { en: "Faisal Ashraf", ur: "فیصل اشرف" }, parents: "" },   // add parents later, e.g. a new family key
+      groom: { name: { en: "Faisal Ashraf", ur: "فیصل اشرف" }, parents: "ashraf" },   // add parents later, e.g. a new family key
       bride: { name: { en: "Alishba Saleem", ur: "علیشبہ سلیم" },  parents: "saleem" }
     }
   ],
