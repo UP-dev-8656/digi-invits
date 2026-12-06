@@ -165,7 +165,7 @@ window.WEDDING_CONFIG = {
     // Path to your audio file (see assets/audio/README.txt), e.g.
     // "assets/audio/wedding-music.mp3". Leave "" for no music: the player is
     // then hidden and the website works normally.
-    src: "",
+    src: "assets/audio/wedding-music.mp3",
     volume: 0.6,              // 0.0 – 1.0
     startOnOpen: true         // start when the guest taps "Open Invitation"
   },
