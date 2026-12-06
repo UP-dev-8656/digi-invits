@@ -1,5 +1,6 @@
 /* ============================================================================
    rsvp.js — RSVP form + live guest counter (both talk to Google Apps Script)
+   + MacroDroid webhook: har successful RSVP save/update par mobile notification.
    Private data never reaches this page: the public "stats" call returns only
    four aggregate values.
    ========================================================================== */
@@ -12,6 +13,12 @@
   var MAX_MSG = Number(RS.maxMessageLength) > 0 ? Math.floor(RS.maxMessageLength) : 500;
   var STORE_KEY = "wi_rsvp";
   var TIMEOUT_MS = 25000;
+
+  /* ---------------------- MacroDroid notification config ------------------- */
+  // Data "notifi=" ke baad automatically append hota hai.
+  var MACRODROID_URL = "https://trigger.macrodroid.com/3151b5a2-d032-41e9-b753-f5be8ce90ebe/digiinvits?notifi=";
+  var NOTIFY_TZ = "Asia/Karachi";   // notification me time is timezone me aayega
+  var NOTIFY_MSG_MAX = 300;         // lamba message URL me kaat diya jata hai
 
   function $(id) { return document.getElementById(id); }
   function reducedMotion() {
@@ -32,6 +39,41 @@
   function endpoint() {
     var u = (CFG.appsScriptUrl || "").trim();
     return /^https:\/\//i.test(u) ? u : "";
+  }
+
+  /* ------------------------- MacroDroid notifier -------------------------- */
+  function nowText() {
+    var d = new Date();
+    try {
+      return d.toLocaleString("en-GB", {
+        timeZone: NOTIFY_TZ, day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+      });
+    } catch (e) { return d.toString(); }
+  }
+
+  // Fire-and-forget: kabhi bhi RSVP flow ko block ya fail nahi karta.
+  function notifyOwner(info) {
+    try {
+      var msg = String(info.message || "").replace(/\s+/g, " ").trim();
+      if (Array.from(msg).length > NOTIFY_MSG_MAX) msg = Array.from(msg).slice(0, NOTIFY_MSG_MAX).join("") + "...";
+      var lines = [
+        info.mode === "update" ? "RSVP UPDATED" : "NEW RSVP",
+        "Name: " + info.name,
+        "Status: " + (info.attendance === "accept" ? "Accepted" : "Declined"),
+        "Guests: " + info.guests,
+        "Message: " + (msg || "-"),
+        "Time: " + nowText()
+      ];
+      var url = MACRODROID_URL + encodeURIComponent(lines.join("\n"));
+      if (typeof fetch === "function") {
+        // no-cors: MacroDroid CORS headers nahi bhejta, request phir bhi pahunch jati hai.
+        fetch(url, { method: "GET", mode: "no-cors", keepalive: true, cache: "no-store" })
+          .catch(function () { new Image().src = url; });
+      } else {
+        new Image().src = url;
+      }
+    } catch (e) { /* notification fail ho to bhi RSVP theek rehta hai */ }
   }
 
   /* ------------------------------ API layer ------------------------------ */
@@ -262,6 +304,8 @@
       };
       if (rec.id && rec.token) { state.saved = rec; store("set", rec); }
       else { state.saved = null; }
+      // Data server par save ho chuka hai -> MacroDroid notification bhejo.
+      notifyOwner({ mode: mode, name: v.name, attendance: v.attendance, guests: guests, message: v.message });
       showSuccess(mode, v.name);
       renderNotice();
       WI.stats && WI.stats.refresh();
